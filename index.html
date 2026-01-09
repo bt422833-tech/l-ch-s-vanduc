@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trắc nghiệm Lịch sử + Đúng Sai( vanduc )</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+.question { margin-bottom: 20px; }
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+button { padding: 10px 18px; margin: 10px 5px; font-size: 15px; }
+.answer-detail { margin-top:5px; padding-left:15px; }
+label { display:block; margin:2px 0; }
+h2 { margin-top:40px; }
+</style>
+</head>
+<body>
+
+<h2>TRẮC NGHIỆM LỊCH SỬ (35 câu)</h2>
+<form id="quiz"></form>
+<h2>ĐÚNG SAI LỊCH SỬ (4 câu)</h2>
+<form id="dsquiz"></form>
+
+<button onclick="submitAll()">Nộp bài</button>
+<h3 id="result"></h3>
+
+<script>
+// ---------------- 30 câu trắc nghiệm ----------------
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+let mcq = [
+{q:"Câu 1. Sự sụp đổ của chế độ xã hội chủ nghĩa ở Đông Âu và Liên Xô (1989 – 1991) đã tạo cho Mỹ lợi thế nào sau đây?", a:[
+"Tận dụng cơ hội để thiết lập trật tự thế giới đơn cực",
+"Thực hiện thành công mục tiêu chiến lược toàn cầu",
+"Chi phối được các nước tư bản đồng minh",
+"Đẩy mạnh chiến lược đa phương hoá"
+], c:0},
+
+{q:"Câu 2. Trọng tâm đường lối đổi mới ở Việt Nam từ năm 1986 là", a:[
+"Chính trị","Văn hóa","Kinh tế","Giáo dục"
+], c:2},
+
+{q:"Câu 3. Yếu tố tác động lớn đến Việt Nam trong kháng chiến chống Pháp (1945–1954) là", a:[
+"Trật tự Véc-xai – Oa-sinh-tơn và Chiến tranh lạnh",
+"Chạy đua vũ trang, trật tự đơn cực",
+"Trật tự đa cực, sự chi phối của Mỹ",
+"Sự tồn tại của Trật tự hai cực I-an-ta và Chiến tranh lạnh"
+], c:3},
+
+{q:"Câu 4. Minh chứng cho chương mới của Đông Nam Á từ đầu những năm 90 là", a:[
+"ASEAN chuyển sang kinh tế hướng ngoại",
+"Các nước ký Hiến chương ASEAN",
+"sự phát triển của ASEAN thông qua việc mở rộng thành viên",
+"ASEAN xây dựng chiến lược riêng"
+], c:2},
+
+{q:"Câu 5. Sự ra đời của Cộng đồng ASEAN năm 2015 phản ánh", a:[
+"Liên kết toàn diện khu vực",
+"Chung bản sắc và tầm nhìn",
+"Phản ánh Bước tiến lớn về liên kết và hợp tác ASEAN",
+"Nâng cao vị thế ASEAN"
+], c:2},
+
+{q:"Câu 6. Bài học xuyên suốt của lịch sử bảo vệ Tổ quốc Việt Nam là", a:[
+"Thay đổi đường lối chiến lược",
+"Thiết lập đối tác chiến lược",
+"Không ngừng Củng cố khối đại đoàn kết dân tộc",
+"Lấy ngoại giao làm trọng tâm"
+], c:2},
+
+{q:"Câu 7. Từ xu thế phát triển của thế giới sau chiến tranh lạnh Bài học rút ra cho tất cả các nước là gì", a:[
+"Ưu tiên Hợp tác, lấy phát triển kinh tế làm trọng tâm",
+"Tăng cường liên minh quân sự",
+"Mở rộng hợp tác quân sự",
+"Đầu tư công nghiệp quốc phòng"
+], c:0},
+
+{q:"Câu 8. Nhận xét đúng nhất về công cuộc Đổi mới (1996–2006)", a:[
+"Cải cách chính trị",
+"Chỉ đổi mới một số lĩnh vực",
+"Chủ yếu về kinh tế",
+"Toàn diện và đồng bộ"
+], c:3},
+
+{q:"Câu 9. Mỹ chưa thể thiết lập trật tự đơn cực vì", a:[
+"Mỹ suy yếu nghiêm trọng",
+"Phong trào giải phóng dân tộc",
+"Sự vươn lên của các cường quốc",
+"Sự trỗi dậy của khủng bố"
+], c:0},
+
+{q:"Câu 10. ASEAN được thành lập năm 1967 tại", a:[
+"Singapore","Thái Lan","Malaysia","Philippines"
+], c:1},
+
+{q:"Câu 11. Vai trò của Mặt trận Dân tộc Giải phóng miền Nam (1960)", a:[
+"Đoàn kết lực lượng yêu nước ở miền Nam tham gia chống Mỹ",
+"Lãnh đạo hai miền",
+"Xây dựng quân đội chủ lực",
+"Xây dựng hậu phương miền Bắc"
+], c:0},
+
+{q:"Câu 12. Địa bàn quyết định thắng lợi CMT8/1945 là", a:[
+"Miền núi","Trung du","Đô thị","Nông thôn"
+], c:2},
+
+{q:"Câu 13. Bài học từ CMT8 có giá trị hiện nay là", a:[
+"Liên minh Đông Dương",
+"Xây dựng quân đội",
+"Kết hợp quân sự – ngoại giao",
+"Xây dựng và Phát huy khối đại đoàn kết toàn dân"
+], c:3},
+
+{q:"Câu 14. Âm mưu cơ bản của Mỹ trong Chiến tranh đặc biệt là", a:[
+"Bình định miền Nam",
+"Dồn dân lập ấp",
+"Dùng chiến thuật mới",
+"Dùng người Việt đánh người Việt"
+], c:3},
+
+{q:"Câu 15. Các hiệp ước cấm vũ khí thể hiện vai trò nào của LHQ?", a:[
+"Duy trì hòa bình, an ninh",
+"Phát triển văn hóa – xã hội",
+"Bảo vệ quyền con người",
+"Thúc đẩy kinh tế"
+], c:0},
+
+{q:"Câu 16. Ý nghĩa chiến đấu ở đô thị phía Bắc (1946–1947)", a:[
+"Giành quyền chủ động",
+"Kết thúc chiến đấu trong vòng vây",
+"Buộc Pháp từ bỏ đánh nhanh thắng nhanh",
+"Củng cố niềm tin của quân dân ta vào thắng lợi của cuộc kháng chiến"
+], c:3},
+
+{q:"Câu 17. Quốc gia phát động Chiến tranh lạnh (1947)", a:[
+"Trung Quốc","Nga","Mỹ","Triều Tiên"
+], c:2},
+
+{q:"Câu 18. Văn bản đề xuất ý tưởng Cộng đồng ASEAN đầu tiên", a:[
+"Hiệp ước Bali 1976",
+"Tuyên bố Bali 1976",
+"Tầm nhìn ASEAN 2020",
+"Tầm nhìn ASEAN 2025"
+], c:2},
+
+{q:"Câu 19. Tác động của trật tự thế giới sau Chiến tranh lạnh với Việt Nam", a:[
+"Việt Nam có Nhiều thời cơ phát triển nhưng cũng đối mặt với thách thức lớn",
+"Chỉ tập trung kinh tế",
+"Không còn thách thức",
+"Phụ thuộc hoàn toàn bên ngoài"
+], c:0},
+
+{q:"Câu 20. Điểm chung các chiến lược chiến tranh Mỹ ở VN", a:[
+"Mỹ rút quân dần",
+"Tiến hành bằng quân đội tay sai do mỹ chỉ huy",
+"Dùng quân Mỹ là chủ yếu",
+"Mở rộng chiến tranh toàn Đông Dương"
+], c:1},
+
+{q:"Câu 21. Thắng lợi đưa CM miền Nam sang thế tấn công", a:[
+"Hiệp định Giơ-ne-vơ",
+"Phong trào Đồng khởi",
+"Vạn Tường",
+"Ấp Bắc"
+], c:1},
+
+{q:"Câu 22. Vai trò xuyên suốt của Liên hợp quốc", a:[
+"Định hướng chính trị",
+"Xóa đói nghèo",
+"Ngăn chặn mọi xung đột",
+"Góp phần phát triển văn hóa – giáo dục"
+], c:3},
+
+{q:"Câu 23. Sự kiện LHQ chính thức thành lập", a:[
+"24/10/1945",
+"4–6/1945",
+"1/1942",
+"2/1945"
+], c:0},
+
+{q:"Câu 24. Ưu tiên của ASEAN và VN trong CMCN 4.0", a:[
+"Chỉ phát triển công nghiệp truyền thống",
+"Tăng khai thác tài nguyên",
+"Đầu tư giáo dục, nhân lực, hạ tầng số",
+"Đóng cửa thị trường"
+], c:2},
+
+{q:"Câu 25. Chiến thắng “lừng lẫy năm châu” là", a:[
+"Hồ Chí Minh",
+"Điện Biên Phủ",
+"Việt Bắc thu – đông",
+"Biên giới thu – đông"
+], c:1},
+
+{q:"Câu 26. Mục tiêu chiến dịch Biên giới Thu Đông 1950", a:[
+"Giải phóng Tây Bắc",
+"Chuyển cơ quan đầu não",
+"Khai thông biên giới Việt – Trung mở rộng căn cứ địa Việt Bắc",
+"Phá sản kế hoạch Pháp"
+], c:2},
+
+{q:"Câu 27. Ý nghĩa VN là thành viên thứ 7 gia nhập ASEAN (1995)", a:[
+"Giải quyết mọi xung đột",
+"Khẳng định ASEAN thành công nhất",
+"Hoàn chỉnh tổ chức ASEAN",
+"phát triển quá trình hòa giải, hòa nhấp và phát triển của ĐNA"
+], c:3},
+
+{q:"Câu 28. Sáng lập viên quyết định của LHQ", a:[
+"Liên Xô, Anh, Ba Lan",
+"Liên Xô, Mỹ, Anh",
+"Liên Xô, Mỹ, Đức",
+"Mỹ, Anh, Đức"
+], c:1},
+
+{q:"Câu 29. Nội dung KHÔNG phản ánh bản chất Chiến tranh lạnh", a:[
+"Đối đầu hai phe",
+"Thế giới chia hai phe",
+"Mỹ phát động chống Liên Xô",
+"Đối đầu quân sự trực tiếp Liên Xô – Mỹ"
+], c:3},
+
+{q:"Câu 30. Ý nghĩa chiến thắng biên giới Tây Nam", a:[
+"Tạo thời cơ thuận lợi cho CM Campuchia",
+"Tiêu diệt hoàn toàn Pôn Pốt",
+"Tạo sức mạnh Việt – Cam",
+"Tăng đoàn kết Đông Dương"
+], c:3},
+
+{q:"Câu 31. “Một trật tự thế giới mới có sự tham gia của các quốc gia các trung tâm khác nhau trong đó...” là Khái niệm trật tự ", a:[
+"Hai cực I-an-ta",
+"Đa cực",
+"Vecxai – Oasinhtơn",
+"Đơn cực"
+], c:1},
+
+{q:"Câu 32. Bối cảnh thành lập ASEAN (1967)", a:[
+"Đông Nam Á thành rồng châu Á",
+"Xu thế khu vực hóa đã phát triển và ngày càng phát triển mạnh mẽ",
+"Kết thúc Chiến tranh lạnh",
+"Xu thế toàn cầu hóa"
+], c:0},
+
+{q:"Câu 33. Sự kiện mở đầu xâm lược VN lần 2 của Pháp", a:[
+"Đánh úp UBND Nam Bộ",
+"Kế hoạch Na-va",
+"Gửi tối hậu thư",
+"Tấn công Việt Bắc"
+], c:0},
+
+{q:"Câu 34. Bài học lâu dài nhất từ kháng chiến chống Pháp", a:[
+"Tranh thủ quốc tế",
+"Dùng biện pháp quân sự",
+"Liên minh Đông Dương",
+"Sức mạnh Đại đoàn kết toàn dân dưới sự lãnh đạo của Đảng"
+], c:3},
+
+{q:"Câu 35. Bối cảnh Hội nghị I-an-ta (2/1945)", a:[
+"CTTG II ác liệt nhất",
+"CTTG II sắp kết thúc",
+"CTTG II bùng nổ",
+"CTTG II kết thúc"
+], c:3}
+];
+shuffle(mcq);
+
+let quiz = document.getElementById("quiz");
+mcq.forEach((x,i)=>{
+  let answers = x.a.map((text,index)=>({text, index}));
+  shuffle(answers);
+  x.shuffledAnswers = answers;
+  quiz.innerHTML += `<div class="question" id="q${i}">
+    <b>${x.q}</b><br>` +
+    answers.map(o=>`<label><input type="radio" name="q${i}" value="${o.index}"> ${o.text}</label>`).join("") +
+  `</div>`;
+});
+
+// ---------------- 6 câu đúng sai ----------------
+let dsq = [
+{
+q:"Câu 1. Nhận định về Cách mạng tháng Tám năm 1945:",
+a:[
+"Sự thống nhất hành động của nhân dân là yếu tố quyết định thắng lợi",
+"Hồ Chí Minh không thể hiện quyết tâm giành chính quyền",
+"CMT8 năm 1945 ở Việt Nam Chỉ yếu tố khách quan quyết định thắng lợi",
+"Bài học chớp thời và xác định thời cơ còn nguyên giá trị"
+],
+c:[1,0,0,1]
+},
+{
+q:"Câu 2. Nhận định về việc Việt Nam gia nhập ASEAN:",
+a:[
+"Đoạn tư liệu trên Đề cập đến ý nghĩa Việt Nam gia nhập ASEAN",
+"Việt Nam hoàn thành hội nhập quốc tế",
+"Giải quyết toàn bộ bất đồng nội khối",
+"Mở đầu quá trình hòa giải Đông Nam Á"
+],
+c:[1,0,0,0]
+},
+{
+q:"Câu 3. Nhận định về chiến tranh biên giới Tây Nam:",
+a:[
+" chiến thắng của Việt Nam với với pôn pốt là Thắng lợi của chiến lược đánh nhanh thắng nhanh",
+" thắng lợi là nhờ sự giúp đỡ của Mỹ, Liên Xô, Trung Quốc",
+"Cuộc đấu tranh bảo vệ tổ quốc ở Biên giới Tây Nam Góp phần giữ hòa bình, ổn định khu vực",
+"toàn dân và toàn quân ta phải luôn nêu cao tinh thần cảnh giác cách mạng nắm chắc tình hình kịp thời phát hiện, đập tan âm mưu"
+],
+c:[0,0,1,1]
+},
+{
+q:"Câu 4. Nhận định về đường lối đổi mới kinh tế:",
+a:[
+"Tạo động lực vượt qua khủng hoảng",
+" thực hiện Ba chương trình kinh tế thực hiện ngay sau 1975",
+"Xóa bỏ cơ chế quan liêu bao cấp",
+"Hướng đến giải quyết dân sinh và xuất khẩu"
+],
+c:[1,0,1,1]
+}
+];
+let dsquiz = document.getElementById("dsquiz");
+dsq.forEach((x,i)=>{
+  dsquiz.innerHTML += `<div class="question" id="dsq${i}">
+    <b>${x.q}</b><br>` +
+    x.a.map((txt,j)=>`
+      <label>
+        <input type="radio" name="q${i}_${j}" value="1"> Đúng
+        <input type="radio" name="q${i}_${j}" value="0"> Sai
+        ${txt}
+      </label>`).join("") +
+  `</div>`;
+});
+// ---------------- Submit ----------------
+function submitAll(){
+  let score1=0, score2=0;
+
+  // Trắc nghiệm
+  mcq.forEach((x,i)=>{
+    let div = document.getElementById("q"+i);
+    let r = document.querySelector(`input[name="q${i}"]:checked`);
+    let user = r ? parseInt(r.value) : null;
+    if(user === x.c) score1++;
+    div.innerHTML += `<div class="answer-detail">Bạn chọn: <span class="${user===x.c?'correct':'wrong'}">${user!==null ? x.a[user]:'Chưa chọn'}${user===x.c?' ✅':' ❌'}</span> - Đáp án: <span class="correct">${x.a[x.c]}</span></div>`;
+  });
+
+  // Đúng sai
+  dsq.forEach((x,i)=>{
+    let div = document.getElementById("dsq"+i);
+    let details = "";
+    x.a.forEach((txt,j)=>{
+      let r = document.querySelector(`input[name="q${i}_${j}"]:checked`);
+      let user = r ? parseInt(r.value) : null;
+      let correct = x.c[j];
+      if(user === correct) score2++;
+      details += `<div class="answer-detail">
+        Ý: ${txt} - Bạn chọn: <span class="${user===correct?'correct':'wrong'}">${user!==null ? (user?'Đúng':'Sai'):'Chưa chọn'}${user===correct?' ✅':' ❌'}</span> - Đáp án: <span class="correct">${correct?'Đúng':'Sai'}</span>
+      </div>`;
+    });
+    div.innerHTML += details;
+  });
+
+  document.getElementById("result").innerText = `Điểm trắc nghiệm: ${score1}/35 - Điểm đúng/sai: ${score2}/16`;
+}
+</script>
+</body>
+</html>
